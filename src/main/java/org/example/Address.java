@@ -16,7 +16,7 @@ public class Address {
     Province province;
     String postalCode;
 
-    static boolean isPostalCodeValid(String postalCode) {
+    public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode == null || postalCode.length() != 6) {
             return false;
         }
