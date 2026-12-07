@@ -30,7 +30,7 @@ public class Addresstest {
 
     @Test
     void testisPostalCodeValid_CCCCCC() {
-        String postalCode = "AAA";
+        String postalCode = "AAAAAA";
         boolean expected = false;
         boolean result = Address.isPostalCodeValid(postalCode);
         Assertions.assertEquals(expected, result);
@@ -38,7 +38,7 @@ public class Addresstest {
 
     @Test
     void testisPostalCodeValid_DDDDDD() {
-        String postalCode = "000";
+        String postalCode = "000000";
         boolean expected = false;
         boolean result = Address.isPostalCodeValid(postalCode);
         Assertions.assertEquals(expected, result);
