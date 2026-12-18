@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 import util.Util;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
 
@@ -27,8 +26,14 @@ public class Course {
      * @return true if the sum of weights is 100%, otherwise false
      */
     public boolean isAssignmentWeightValid() {
+        if (assignments == null){
+            return false;
+        }
         double sum = 0;
         for (Assignment a : assignments) {
+            if (a == null) {
+                continue;
+            }
             sum = sum + a.getWeight();
         }
         return Math.abs(sum - 100) < 0.001;
@@ -55,7 +60,7 @@ public class Course {
      * Calculates the weighted average score of students
      * @return the weighted average score of students
      */
-    public int[] calcStudentAverage() {
+    public int[] calcStudentsAverage() {
         if (registeredStudents == null || registeredStudents.isEmpty()) {
             return new int[0];
         }
@@ -109,7 +114,7 @@ public class Course {
                 }
             }
         }
-        int[] averages = calcStudentAverage();
+        int[] averages = calcStudentsAverage();
         if (averages == null) {
             return;
         }
@@ -160,7 +165,7 @@ public class Course {
      */
     public String toSimplifiedString() {
         return new StringJoiner(", ", Course.class.getSimpleName() + "[", "]")
-                .add("department=" + department)
+                .add("department=" + department.getDepartmentName())
                 .add("credits=" + credits)
                 .add("courseName='" + courseName + "'")
                 .add("courseId='" + courseId + "'")
@@ -194,5 +199,9 @@ public class Course {
 
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
+    }
+
+    public void setCourseId(String courseId) {
+        this.courseId = String.format("C-%d-%d", department.departmentId, nextId++);
     }
 }

@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import util.Util;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.List;
 @Setter
 @EqualsAndHashCode
 @Getter
+@ToString
 public class Student {
     String studentId;
     String studentName;
@@ -46,6 +48,13 @@ public class Student {
         }
         registeredCourses.remove(course);
         course.registeredStudents.remove(this);
+        int index = course.getRegisteredStudents().indexOf(this);
+        for (Assignment a : course.getAssignments()) {
+            a.getScores().remove(index);
+        }
+        course.getFinalScores().remove(index);
+        course.getRegisteredStudents().remove(index);
+        registeredCourses.remove(course);
         return true;
     }
 

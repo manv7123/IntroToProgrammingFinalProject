@@ -67,7 +67,7 @@ public class Coursetest {
         Course course = new Course();
         course.registeredStudents = new ArrayList<>();
         int[] expected = new int[0];
-        int[] result = course.calcStudentAverage();
+        int[] result = course.calcStudentsAverage();
         Assertions.assertArrayEquals(expected, result);
     }
 
@@ -77,7 +77,7 @@ public class Coursetest {
         course.registeredStudents = List.of(createStudent(0), createStudent(1));
         course.assignments = new ArrayList<>();
         int[] expected = new int[]{0, 0};
-        int[] result = course.calcStudentAverage();
+        int[] result = course.calcStudentsAverage();
         Assertions.assertArrayEquals(expected, result);
     }
 
@@ -93,7 +93,7 @@ public class Coursetest {
         a2.scores = Arrays.asList(null, 100, null);
         course.assignments = List.of(a1, a2);
         int[] expected = new int[]{80, 100, 0};
-        int[] result = course.calcStudentAverage();
+        int[] result = course.calcStudentsAverage();
         Assertions.assertArrayEquals(expected, result);
     }
 }
