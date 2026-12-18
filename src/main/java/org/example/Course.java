@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -182,19 +183,16 @@ public class Course {
             for (int i = 0; i < registeredStudents.size(); i++) {
                 Student s = registeredStudents.get(i);
                 if (i > 0) sb.append(", ");
-                if (s == null) {
-                    sb.append("null");
-                } else {
-                    sb.append("Student{studentId='").append(s.getStudentId())
-                            .append("', studentName='").append(s.getStudentName())
-                            .append("', departmentName='").append(s.department.getDepartmentName())
-                            .append("'}");
-                }
+                sb.append(s != null ? s.toSimplifiedString() : "null");
             }
             sb.append(']');
         }
         sb.append(", isAssignmentWeightValid=").append(isAssignmentWeightValid());
         sb.append('}');
         return sb.toString();
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
     }
 }

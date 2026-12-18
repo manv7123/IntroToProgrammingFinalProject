@@ -1,5 +1,6 @@
 import org.example.Assignment;
 import org.example.Course;
+import org.example.Gender;
 import org.example.Student;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -56,6 +57,11 @@ public class Coursetest {
         Assertions.assertEquals(expected, result);
     }
 
+    private Student createStudent(int index) {
+        // Swap Gender.OTHER for whichever enum constant your Gender enum defines (or null)
+        return new Student("Student " + index, Gender.Male, null, null, new ArrayList<>());
+    }
+
     @Test
     void testcalcStudentAverage_noRegisteredStudents() {
         Course course = new Course();
@@ -68,7 +74,7 @@ public class Coursetest {
     @Test
     void testcalcStudentAverage_noAssignments() {
         Course course = new Course();
-        course.registeredStudents = List.of(new Student(), new Student());
+        course.registeredStudents = List.of(createStudent(0), createStudent(1));
         course.assignments = new ArrayList<>();
         int[] expected = new int[]{0, 0};
         int[] result = course.calcStudentAverage();
@@ -78,17 +84,14 @@ public class Coursetest {
     @Test
     void testcalcStudentAverage_nullScoresAndOutOfBounds() {
         Course course = new Course();
-        course.registeredStudents = List.of(new Student(), new Student(), new Student());
+        course.registeredStudents = List.of(createStudent(0), createStudent(1), createStudent(2));
         Assignment a1 = new Assignment("Test1", 50);
         a1.weight = 50.0;
-        a1.scores = Arrays.asList(80, null); // Student 2 is out of bounds
+        a1.scores = Arrays.asList(80, null);
         Assignment a2 = new Assignment("Test2", 50);
         a2.weight = 50.0;
         a2.scores = Arrays.asList(null, 100, null);
         course.assignments = List.of(a1, a2);
-        // Student 0: 80*50 / 50 = 80
-        // Student 1: 100*50 / 50 = 100
-        // Student 2: totalWeight == 0 -> 0
         int[] expected = new int[]{80, 100, 0};
         int[] result = course.calcStudentAverage();
         Assertions.assertArrayEquals(expected, result);
