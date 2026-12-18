@@ -1,15 +1,34 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.StringJoiner;
 
+@Setter
+@Getter
+@EqualsAndHashCode
 public class Assignment {
     String assignmentId;
     String assignmentName;
-    double weight;
+    public double weight;
     public List<Integer> scores;
     static int nextId;
+
+    /*
+    Added constructor (not explicitly mentioned in instructions) to auto-generate
+    assignmentId from nextId and initialize fields cleanly.
+     */
+    public Assignment(String assignmentName, double weight) {
+        this.assignmentId = String.format("%d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = new ArrayList<>();
+    }
 
     /**
      * Calculates the average score for the assignment
